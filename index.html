@@ -214,6 +214,22 @@
   .aw-who{font-weight:700; font-size:14.5px; color:var(--blue);}
   .aw-where{font-size:13.5px; color:var(--muted); line-height:1.5; margin-top:2px;}
 
+  /* ===== CAPABILITIES (home) ===== */
+  .tk{background:#fff; border-top:1px solid var(--line); padding:52px 48px;}
+  .tk-head{max-width:1400px; margin:0 auto 28px; display:flex; justify-content:space-between; align-items:baseline;}
+  .tk-link{font-family:var(--sans); font-weight:700; font-size:14.5px; color:var(--blue); text-decoration:none;}
+  .tk-grid{max-width:1400px; margin:0 auto; display:grid; grid-template-columns:repeat(5,1fr); gap:16px;}
+  .tk-card{background:var(--sky); border:1px solid var(--line); border-radius:14px; padding:22px 18px; font-family:var(--sans); transition:transform .2s, box-shadow .2s, background .2s;}
+  .tk-card:hover{transform:translateY(-4px); box-shadow:var(--shadow-md); background:#fff;}
+  .tk-icon{width:42px; height:42px; color:var(--blue); background:#fff; padding:9px; border-radius:12px; box-shadow:var(--shadow-sm); margin-bottom:14px;}
+  .tk-card h4{font-weight:800; font-size:17px; line-height:1.25; color:var(--ink); letter-spacing:-.3px; margin-bottom:6px;}
+  .tk-card p{font-size:13.5px; color:var(--muted); line-height:1.5; margin-bottom:14px;}
+  .tk-chips{display:flex; flex-wrap:wrap; gap:6px;}
+  .tk-chips span{font-size:12px; font-weight:600; color:#2b3a4d; background:#fff; border:1px solid var(--line); border-radius:20px; padding:4px 10px;}
+  @media(max-width:1180px){ .tk-grid{grid-template-columns:repeat(3,1fr);} }
+  @media(max-width:880px){ .tk{padding:40px 24px;} .tk-grid{grid-template-columns:1fr 1fr;} }
+  @media(max-width:560px){ .tk-grid{grid-template-columns:1fr;} .tk-head{flex-direction:column; gap:6px;} }
+
   /* ===== Mobile nav toggle (hamburger) ===== */
   .navtoggle{display:none; background:none; border:none; cursor:pointer; padding:6px; margin-left:12px; flex-shrink:0;}
   .navtoggle svg{width:26px; height:26px; display:block; color:var(--blue-deep);}
@@ -343,25 +359,17 @@
     </div>
   </div>
 
-  <div class="rf">
-    <div class="rf-head">Research Focus</div>
-    <div class="rf-grid">
-      <div class="rf-item">
-        <svg class="rf-icon" viewBox="0 0 24 24" fill="none" stroke="#1a4d8f" stroke-width="1.8"><path d="M9 3h6M10 3v6l-4 9a2 2 0 002 3h8a2 2 0 002-3l-4-9V3"/></svg>
-        <h4>Experimental Approaches</h4>
-        <p>TIRF, FRET, optical tweezers, 3D printing, micro-nano fluidic devices, and laser-darkfield imaging.</p>
-      </div>
-      <div class="rf-item">
-        <svg class="rf-icon" viewBox="0 0 24 24" fill="none" stroke="#1a4d8f" stroke-width="1.8"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20h8M12 16v4"/></svg>
-        <h4>Computational Methods</h4>
-        <p>Stochastic simulations, Monte-Carlo, coarse-grained modeling, Machine Learning, and Automated Image Analysis.</p>
-      </div>
-      <div class="rf-item">
-        <svg class="rf-icon" viewBox="0 0 24 24" fill="none" stroke="#1a4d8f" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><circle cx="5" cy="6" r="2"/><circle cx="19" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3 3M17 7l-3 3M7 17l3-3M17 17l-3-3"/></svg>
-        <h4>Interdisciplinary Integration</h4>
-        <p>Biomolecular Engineering, Biophysics, soft matter, Molecular biology, and Immunology.</p>
-      </div>
-      </div></div>
+  <!-- CAPABILITIES: edit a card's labels (<span>) to add or remove techniques -->
+  <div class="tk">
+    <div class="tk-head"><div class="rf-head" style="margin-bottom:0;">Capabilities</div><a class="tk-link" href="#facilities" data-page="facilities">See our facilities &rarr;</a></div>
+    <div class="tk-grid">
+      <div class="tk-card"><svg class="tk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h4l-1 6h-2zM11 9v3M6 21h12M8 21a6 6 0 0 1 8-9"/><circle cx="16" cy="12" r="2"/></svg><h4>Microscopy &amp; Imaging</h4><p>Seeing single cells and molecules in real time.</p><div class="tk-chips"><span>Phase &amp; laser darkfield</span><span>Epifluorescence</span><span>TIRF</span><span>FRET</span><span>Confocal</span><span>PMT photon counting</span></div></div>
+      <div class="tk-card"><svg class="tk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l7-7M10 14l3 3 8-8-3-3z"/><circle cx="6" cy="6" r="2.5"/></svg><h4>Micromanipulation &amp; Microdevices</h4><p>Applying force, flow and confinement to cells.</p><div class="tk-chips"><span>Micropipette micromanipulation</span><span>Optical tweezers</span><span>Micro-nano fluidic devices</span><span>Flow cell / perfusion</span><span>3D printing &amp; SolidWorks</span><span>Microgravity culture</span></div></div>
+      <div class="tk-card"><svg class="tk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c0 6 10 6 10 12s-10 6-10 6M17 3c0 6-10 6-10 12s10 6 10 6M8 7h8M8 17h8"/></svg><h4>Molecular &amp; Cell Biology</h4><p>Engineering the genes behind infection.</p><div class="tk-chips"><span>Bacterial &amp; mammalian culture</span><span>PCR &amp; gel electrophoresis</span><span>Molecular cloning</span><span>CRISPRi</span><span>&lambda;-Red knockouts</span><span>FACS</span></div></div>
+      <div class="tk-card"><svg class="tk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-5 3 3 5-7"/></svg><h4>Quantitative Analysis</h4><p>Extracting measurements from images and data.</p><div class="tk-chips"><span>Single-molecule tracking</span><span>Fourier image analysis</span><span>Cell &amp; swimming tracking (MATLAB)</span><span>Machine-learning image analysis</span><span>Statistical analysis</span></div></div>
+      <div class="tk-card"><svg class="tk-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4M7 12l3-3 2 2 4-4"/></svg><h4>Computational Modeling</h4><p>Predicting behavior from physical principles.</p><div class="tk-chips"><span>Monte Carlo simulations</span><span>Statistical mechanics</span><span>Stochastic &amp; kinetic modeling</span><span>Coarse-grained modeling</span></div></div>
+    </div>
+  </div>
 
   <div class="mission"><div class="lead">We decode how pathogens sense and respond to their environment and develop drug delivery systems and therapeutics to tackle <b>antibiotic tolerance</b>, <b>stomach cancers</b>, and <b>chronic infections</b>.</div></div>
 
